@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/png" href="assets/img/favaicon.png">
+    <title>Control por Gestos</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container py-2">
+            <a class="navbar-brand fw-semibold text-white" href="#">
+                <span class="me-2">🔵</span>Control por Gestos
+                <span class="ms-2 text-white-50 fw-normal">• MediaPipe</span>
+            </a>
+
+            <div class="ms-auto d-flex align-items-center gap-2">
+                <div class="nav-pill d-none d-md-inline-flex">
+                    <span class="dot"></span>
+                    <span>Presiona iniciar para usarlo 👉</span>
+                </div>
+
+                <span id="modeBadge" class="badge text-bg-success">ACTIVO</span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10 col-xl-9">
+
+                <div class="glass-card overflow-hidden">
+                    <div class="glass-header d-flex align-items-center justify-content-between">
+                        <div>
+                            <div class="glass-title">Panel de Control</div>
+                            <div class="glass-subtitle">Gestos fáciles + modo suspender/despertar</div>
+                        </div>
+
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button id="btnStart" class="btn btn-pill-primary">▶ Iniciar</button>
+                            <button id="btnStop" class="btn btn-pill-danger" disabled>■ Detener</button>
+                            <button id="btnToggleSuspend" class="btn btn-pill" disabled>⏸ Suspender</button>
+                        </div>
+                    </div>
+
+                    <!-- Video -->
+                    <!-- Body: video + paneles (todo visible) -->
+                    <div class="p-3 p-md-4">
+                        <div class="row g-3 align-items-stretch">
+
+                            <!-- FILA 1: CÁMARA -->
+                            <div class="col-12 col-lg-7">
+                                <div class="mini-panel h-100">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <div class="text-white-50 small">CÁMARA</div>
+                                        <div class="text-white-50 small">Mantén la mano centrada</div>
+                                    </div>
+
+                                    <div class="video-wrap position-relative">
+                                        <video id="video" class="w-100 h-100" autoplay playsinline muted></video>
+                                        <canvas id="overlay" class="overlay-canvas"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FILA 1: ORDEN + ESTADO -->
+                            <div class="col-12 col-lg-5">
+                                <div class="d-flex flex-column gap-3 h-100">
+
+                                    <div class="mini-panel">
+                                        <div class="text-white-50 small mb-2">ORDEN FINAL</div>
+                                        <div id="commandText" class="big-command">—</div>
+                                        <div class="text-white-50 small mt-2">Si no coincide: “Orden no reconocida”.
+                                        </div>
+                                    </div>
+
+                                    <div class="mini-panel flex-grow-1">
+                                        <div class="text-white-50 small">ESTADO</div>
+                                        <div id="statusText" class="fw-semibold mt-1">Listo para iniciar.</div>
+                                        <div id="debugText" class="text-white-50 small mt-2"></div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- FILA 2: INSTRUCCIONES (TODO EL ANCHO ABAJO) -->
+                            <div class="col-12">
+                                <div class="mini-panel instructions-bar">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                        <div class="text-white-50 small">INSTRUCCIONES (gestos fáciles)</div>
+                                        <div class="text-white-50 small">Tips: buena luz • mano completa • sostén el
+                                            gesto 0.5–1s</div>
+                                    </div>
+
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">Avanzar:
+                                            palma (5)</span>
+                                        <span
+                                            class="badge text-bg-dark border border-white border-opacity-10">Retroceder:
+                                            puño (0)</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">Detener:
+                                            OK</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">Vuelta
+                                            der: índice →</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">Vuelta
+                                            izq: índice ←</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">90° der:
+                                            pulgar →</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">90° izq:
+                                            pulgar ←</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">360° der:
+                                            3 dedos</span>
+                                        <span class="badge text-bg-dark border border-white border-opacity-10">360° izq:
+                                            2 dedos</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 mt-4">
+        <div class="container text-center small">
+            Axel Llanderal Arteaga — N.C. 22200784
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+
+</html>

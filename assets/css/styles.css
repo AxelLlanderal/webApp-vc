@@ -1,0 +1,243 @@
+/* =========================
+   Dark Glass UI (como tu screenshot)
+   ========================= */
+
+:root{
+  --bg-1: #060914;
+  --bg-2: #071a2c;
+  --bg-3: #0b3a4a;
+
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.10);
+  --border: rgba(255,255,255,0.12);
+
+  --text: rgba(255,255,255,0.90);
+  --muted: rgba(255,255,255,0.60);
+
+  --accent: #62f6ff;
+  --accent-2: #64ffb4;
+}
+
+html, body{
+  height:100%;
+}
+
+body{
+  background:
+    radial-gradient(1200px 600px at 15% 20%, rgba(124, 58, 237, 0.35), transparent 55%),
+    radial-gradient(900px 600px at 85% 15%, rgba(34, 211, 238, 0.22), transparent 55%),
+    radial-gradient(1000px 700px at 70% 80%, rgba(16, 185, 129, 0.18), transparent 60%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+  color: var(--text);
+}
+
+/* Navbar glass */
+.navbar{
+  background: rgba(10, 12, 24, 0.55) !important;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.navbar .navbar-brand{
+  letter-spacing: .2px;
+}
+
+.navbar .nav-pill{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  border-radius: 999px;
+  padding: .45rem .75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.navbar .nav-pill .dot{
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 16px rgba(98, 246, 255, 0.45);
+}
+
+/* Main container spacing */
+main.container{
+  padding-top: 2.25rem !important;
+  padding-bottom: 2rem !important;
+}
+
+/* Glass Card */
+.glass-card{
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.10),
+    rgba(255,255,255,0.05)
+  );
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.45),
+    0 0 0 1px rgba(255,255,255,0.03) inset;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-header{
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.glass-title{
+  font-weight: 650;
+  letter-spacing: .2px;
+}
+
+.glass-subtitle{
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* Video area */
+.video-shell{
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.35);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.overlay-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+/* Pills / Buttons */
+.btn-pill{
+  border-radius: 999px !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  background: rgba(255,255,255,0.06) !important;
+  color: var(--text) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.30);
+}
+
+.btn-pill:hover{
+  background: rgba(255,255,255,0.10) !important;
+  transform: translateY(-1px);
+}
+
+.btn-pill-primary{
+  border-radius: 999px !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(98, 246, 255, 0.35) !important;
+  background: rgba(98, 246, 255, 0.12) !important;
+  color: var(--text) !important;
+  box-shadow: 0 0 24px rgba(98, 246, 255, 0.18);
+}
+
+.btn-pill-primary:hover{
+  background: rgba(98, 246, 255, 0.18) !important;
+  transform: translateY(-1px);
+}
+
+.btn-pill-danger{
+  border-radius: 999px !important;
+  padding: .55rem 1rem !important;
+  border: 1px solid rgba(255, 99, 132, 0.35) !important;
+  background: rgba(255, 99, 132, 0.12) !important;
+  color: var(--text) !important;
+}
+
+.btn-pill:disabled,
+.btn-pill-primary:disabled,
+.btn-pill-danger:disabled{
+  opacity: .45;
+  transform: none;
+}
+
+/* “Input” estilo transcripción */
+.glass-input{
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.20);
+  color: var(--text);
+  padding: .9rem 1rem;
+  outline: none;
+}
+
+.glass-input::placeholder{
+  color: rgba(255,255,255,0.45);
+}
+
+/* Panels inside */
+.mini-panel{
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.18);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+/* Big command style */
+.big-command{
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+
+/* Badge mode */
+#modeBadge.badge{
+  border-radius: 999px;
+  padding: .45rem .75rem;
+  border: 1px solid rgba(255,255,255,0.14);
+}
+
+/* Footer */
+footer{
+  border-top: 1px solid rgba(255,255,255,0.10);
+  background: rgba(10, 12, 24, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255,255,255,0.65);
+}
+
+/* ===== Layout para que TODO se vea a la vez ===== */
+
+/* contenedor del video: altura fija responsive */
+.video-wrap{
+  width: 100%;
+  aspect-ratio: 16 / 9;   /* cambia a 4/3 si quieres menos alto: 4 / 3 */
+  max-height: 420px;      /* evita que crezca demasiado */
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(0,0,0,0.35);
+}
+
+/* en pantallas pequeñas baja el max-height */
+@media (max-width: 991.98px){
+  .video-wrap{
+    max-height: 320px;
+  }
+}
+
+/* espejo para selfie (si ya lo usas, déjalo; si no, puedes quitarlo) */
+#video, #overlay{
+  transform: scaleX(-1);
+  transform-origin: center;
+}
+
+/* para que el panel derecho use el alto disponible y no “empuje” */
+.mini-panel{
+  min-height: 120px;
+}
+
+/* Instrucciones como “barra” inferior más visible */
+.mini-panel.instructions-bar{
+  padding: 1.15rem 1.25rem;
+}
